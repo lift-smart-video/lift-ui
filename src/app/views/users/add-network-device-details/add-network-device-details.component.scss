@@ -1,0 +1,34 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Ericsson AB
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+.role-field {
+    width: 50%;
+    min-width: 260px;
+}
+
+.transfer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.transfer-panel {
+    flex: 1;
+    max-height: 260px;
+    overflow: auto;
+}
+
+.transfer-title {
+    font-weight: 500;
+    padding: 8px;
+}
+
+.transfer-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

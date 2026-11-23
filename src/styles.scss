@@ -1,0 +1,142 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Ericsson AB
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* App shell layout */
+.app-content {
+    padding: 16px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+/* Shared table header row: action button left, search right */
+.table-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.table-search {
+    min-width: 240px;
+}
+
+/* Responsive two/three column form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px 16px;
+    padding-top: 8px;
+}
+
+.form-grid mat-form-field {
+    width: 100%;
+}
+
+.checkbox-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 8px 0;
+}
+
+.mt-table {
+    margin-top: 16px;
+}
+
+/* Form step actions and read-only display blocks (shared) */
+.step-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.readonly-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.readonly-block label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.wrap {
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.pr-1 {
+    padding-right: 1em;
+}
+
+.pr-2 {
+    padding-right: 2em;
+}
+
+.pl-1 {
+    padding-left: 1em;
+}
+
+.pl-2 {
+    padding-left: 2em;
+}
+
+.pt-1 {
+    padding-top: 1em;
+}
+
+.pt-2 {
+    padding-top: 2em;
+}
+
+.pb-1 {
+    padding-bottom: 1em;
+}
+
+.pb-2 {
+    padding-bottom: 2em;
+}
+
+.ml-0 {
+    margin-left: 0;
+}
+
+.mr-0 {
+    margin-right: 0;
+}
+
+.mt-0 {
+    margin-top: 0;
+}
+
+.mw-100 {
+    min-width: 100%;
+}
+
+.mr-1 {
+    margin-right: 1em;
+}

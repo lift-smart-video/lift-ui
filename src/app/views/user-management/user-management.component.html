@@ -1,0 +1,20 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-tab-group>
+        <mat-tab label="Manage Users">
+            <div class="tab-body">
+                <app-manage-users></app-manage-users>
+            </div>
+        </mat-tab>
+        <mat-tab label="Manage Party" *ngIf="userType == 'API_ADMIN'">
+            <div class="tab-body">
+                <app-manage-party></app-manage-party>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</mat-card>

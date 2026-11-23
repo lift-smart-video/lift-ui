@@ -1,0 +1,22 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+        <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+            <button mat-icon-button disabled></button>
+            {{node.label}}
+        </mat-tree-node>
+        <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+            <button mat-icon-button matTreeNodeToggle>
+                <mat-icon>
+                    {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                </mat-icon>
+            </button>
+            {{node.label}}
+        </mat-tree-node>
+    </mat-tree>
+</mat-card>

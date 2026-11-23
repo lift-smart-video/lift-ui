@@ -1,0 +1,35 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Ericsson AB
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+.spacer {
+    flex: 1 1 auto;
+}
+
+.layout-container {
+    height: calc(100vh - 64px);
+}
+
+.layout-sidenav {
+    width: 240px;
+}
+
+.active-nav {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.profile-menu-section,
+.profile-menu-label {
+    padding: 8px 16px;
+}
+
+.profile-menu-label {
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+.profile-menu-line {
+    white-space: nowrap;
+}

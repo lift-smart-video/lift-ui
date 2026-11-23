@@ -1,0 +1,14 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<h2 mat-dialog-title>{{title}}</h2>
+<mat-dialog-content>
+    <p>{{message}}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button [mat-dialog-close]="false">Cancel</button>
+    <button mat-raised-button color="warn" [mat-dialog-close]="true">Ok</button>
+</mat-dialog-actions>

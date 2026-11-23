@@ -1,0 +1,86 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <div class="form-grid">
+        <mat-form-field appearance="fill">
+            <mat-label>Role</mat-label>
+            <mat-select [(ngModel)]="selectedRole" name="role" (selectionChange)="populateAvailableDevices($event.value, 'role')">
+                <mat-option *ngFor="let element of allRoles" [value]="element">{{element.name}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Network</mat-label>
+            <mat-select [(ngModel)]="selectedNetwork" name="network" (selectionChange)="populateAvailableDevices($event.value, 'network')">
+                <mat-option *ngFor="let element of availableNetworks" [value]="element">{{element.network_id}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+    </div>
+
+    <div *ngIf="displayDevices">
+        <table mat-table [dataSource]="dataSource" class="full-width mt-table">
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="toggleAll()" [checked]="isAllSelected()"></mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="selection.toggle(row)"
+                        [checked]="selection.isSelected(row)"></mat-checkbox>
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="uid">
+                <th mat-header-cell *matHeaderCellDef>Device Id</th>
+                <td mat-cell *matCellDef="let row">{{row.uid}}</td>
+            </ng-container>
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row">{{row.name}}</td>
+            </ng-container>
+            <ng-container matColumnDef="model">
+                <th mat-header-cell *matHeaderCellDef>Model</th>
+                <td mat-cell *matCellDef="let row">{{row.model}}</td>
+            </ng-container>
+            <ng-container matColumnDef="serial_number">
+                <th mat-header-cell *matHeaderCellDef>Serial Number</th>
+                <td mat-cell *matCellDef="let row">{{row.serial_number}}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <div class="step-actions">
+            <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="saveNetworkAndDevice()">Save</button>
+        </div>
+    </div>
+
+    <ng-container *ngFor="let element of roleNetworkDeviceList; let i = index">
+        <mat-divider></mat-divider>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Role Name</mat-label>
+                <input matInput [value]="element.role.name" readonly>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Network Name</mat-label>
+                <input matInput [value]="element.network.network_id" readonly>
+            </mat-form-field>
+            <div class="readonly-block">
+                <label>Devices</label>
+                <p class="wrap">
+                    <span *ngFor="let device of element.devices">{{device.name}} </span>
+                </p>
+                <button mat-icon-button color="warn" (click)="deleteMapping(element, i)">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+    </ng-container>
+
+    <div class="step-actions" *ngIf="roleNetworkDeviceList.length > 0">
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="submit()">Submit</button>
+    </div>
+</mat-card>

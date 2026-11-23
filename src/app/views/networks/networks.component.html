@@ -1,0 +1,48 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <div class="table-top">
+        <button mat-raised-button color="primary" (click)="addNewNetwork()">Add New Network</button>
+        <mat-form-field appearance="outline" class="table-search">
+            <mat-label>Search</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Search for...">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" matSort class="full-width">
+        <ng-container matColumnDef="network_id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Network Id</th>
+            <td mat-cell *matCellDef="let row">{{row.network_id}}</td>
+        </ng-container>
+        <ng-container matColumnDef="plmn_id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Plmn Id</th>
+            <td mat-cell *matCellDef="let row">{{row.plmn_id}}</td>
+        </ng-container>
+        <ng-container matColumnDef="snssai_id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Snssai Id</th>
+            <td mat-cell *matCellDef="let row">{{row.snssai_id}}</td>
+        </ng-container>
+        <ng-container matColumnDef="visible">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Visible</th>
+            <td mat-cell *matCellDef="let row">{{row.visible}}</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let row">
+                <button mat-icon-button matTooltip="Show Devices in this network" (click)="showDevicesInNetwork(row)">
+                    <mat-icon>videocam</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
+</mat-card>

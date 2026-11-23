@@ -1,0 +1,121 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-tab-group>
+        <mat-tab label="Find Device">
+            <div class="tab-body">
+                <div *ngIf="showFilterOptions">
+                    <div class="form-grid">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Device Network</mat-label>
+                            <mat-select [(ngModel)]="selectedNetwork" name="network">
+                                <mat-option *ngFor="let network of availableNetworks" [value]="network.network_id">{{network.network_id}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Device Features</mat-label>
+                            <mat-select [(ngModel)]="selectedFeatures" name="features" multiple>
+                                <mat-option *ngFor="let feature of featureOptions" [value]="feature">{{feature}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="fill">
+                            <mat-label>Device ONVIF Profiles</mat-label>
+                            <mat-select [(ngModel)]="selectedOnvif" name="onvif" multiple>
+                                <mat-option *ngFor="let onvif of onvifOptions" [value]="onvif">{{onvif}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <div class="step-actions">
+                        <button mat-raised-button color="primary" (click)="filterDevice()">Search</button>
+                    </div>
+                </div>
+
+                <div *ngIf="showTable">
+                    <div class="table-top">
+                        <span></span>
+                        <mat-form-field appearance="outline" class="table-search">
+                            <mat-label>Search</mat-label>
+                            <input matInput (keyup)="applyFilter($event)" placeholder="Search for...">
+                            <mat-icon matSuffix>search</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="full-width">
+                        <ng-container matColumnDef="icon">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let row"><mat-icon>{{row.icon}}</mat-icon></td>
+                        </ng-container>
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+                            <td mat-cell *matCellDef="let row">{{row.name}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="uid">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>UID</th>
+                            <td mat-cell *matCellDef="let row" matTooltip="Unique Id of device">{{row.uid}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="manufacturer">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Manufacturer</th>
+                            <td mat-cell *matCellDef="let row">{{row.manufacturer}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="model">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Model</th>
+                            <td mat-cell *matCellDef="let row">{{row.model}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="serial_number">
+                            <th mat-header-cell *matHeaderCellDef>Serial Number</th>
+                            <td mat-cell *matCellDef="let row">{{row.serial_number}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="firmware_version">
+                            <th mat-header-cell *matHeaderCellDef>Firmware Version</th>
+                            <td mat-cell *matCellDef="let row">{{row.firmware_version}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef></th>
+                            <td mat-cell *matCellDef="let row">
+                                <ng-container *ngIf="isCameraRow(0, row)">
+                                    <button mat-icon-button matTooltip="Device View" (click)="launchDeviceView(row)">
+                                        <mat-icon>launch</mat-icon>
+                                    </button>
+                                    <button mat-icon-button matTooltip="View ONVIF Details" (click)="viewONVIFDetails(row)">
+                                        <mat-icon>visibility</mat-icon>
+                                    </button>
+                                </ng-container>
+                                <button mat-icon-button
+                                    (click)="expandedElement = expandedElement === row ? null : row; $event.stopPropagation()">
+                                    <mat-icon>{{expandedElement === row ? 'expand_less' : 'expand_more'}}</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <!-- Expanded detail row -->
+                        <ng-container matColumnDef="expandedDetail">
+                            <td mat-cell *matCellDef="let row" [attr.colspan]="displayedColumns.length">
+                                <div class="detail-row" [@detailExpand]="row === expandedElement ? 'expanded' : 'collapsed'">
+                                    <p class="wrap">{{stringify(row)}}</p>
+                                </div>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail'];" class="detail-tr"></tr>
+                    </table>
+
+                    <mat-paginator [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
+                </div>
+            </div>
+        </mat-tab>
+
+        <mat-tab label="Add Device">
+            <div class="tab-body">
+                <app-add-edit-device></app-add-edit-device>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</mat-card>

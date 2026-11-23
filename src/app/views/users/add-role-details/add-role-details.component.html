@@ -1,0 +1,26 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<div class="form-grid">
+    <mat-form-field appearance="fill">
+        <mat-label>Role</mat-label>
+        <mat-select [(ngModel)]="selectedRoleType" name="roleType">
+            <mat-option *ngFor="let roleType of allRoleTypes" [value]="roleType">{{roleType}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Role Name</mat-label>
+        <input matInput type="text" placeholder="Enter Role Name" [(ngModel)]="roleDetails.name" name="roleName">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Privileges</mat-label>
+        <mat-select [(ngModel)]="selectedPrivileges" name="privileges" multiple>
+            <mat-option *ngFor="let priv of privilegeOptions" [value]="priv">{{priv}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>

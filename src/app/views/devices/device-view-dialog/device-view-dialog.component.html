@@ -1,0 +1,13 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-dialog-content>
+    <canvas #canvas [hidden]="!displayRTSPPlayer"></canvas>
+    <video #video controls autoplay [hidden]="!displayHLSPlayer"></video>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

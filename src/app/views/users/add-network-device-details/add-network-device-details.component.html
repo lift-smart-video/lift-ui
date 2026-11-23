@@ -1,0 +1,58 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<div class="row" *ngIf="userDetails.roleDetails.length == 0">
+    <b>You can't add any network or device because no role is assigned to user.</b>
+</div>
+
+<div *ngIf="userDetails.roleDetails.length > 0">
+    <mat-form-field appearance="fill" class="role-field">
+        <mat-label>Role to assign network/device</mat-label>
+        <mat-select [(ngModel)]="selectedRole" name="networkRole">
+            <mat-option *ngFor="let element of userDetails.roleDetails" [value]="element.name">{{element.name}}</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <!-- Networks dual-list transfer -->
+    <div class="transfer">
+        <mat-card class="transfer-panel">
+            <div class="transfer-title">Networks available</div>
+            <mat-selection-list [(ngModel)]="networkPicked" name="netAvail">
+                <mat-list-option *ngFor="let item of networkAvailable" [value]="item">{{item.title}}</mat-list-option>
+            </mat-selection-list>
+        </mat-card>
+        <div class="transfer-btns">
+            <button mat-icon-button (click)="assignNetworks()"><mat-icon>chevron_right</mat-icon></button>
+            <button mat-icon-button (click)="unassignNetworks()"><mat-icon>chevron_left</mat-icon></button>
+        </div>
+        <mat-card class="transfer-panel">
+            <div class="transfer-title">Networks assigned</div>
+            <mat-selection-list [(ngModel)]="networkPicked" name="netAssigned">
+                <mat-list-option *ngFor="let item of networkAssigned" [value]="item">{{item.title}}</mat-list-option>
+            </mat-selection-list>
+        </mat-card>
+    </div>
+
+    <!-- Devices dual-list transfer -->
+    <div class="transfer">
+        <mat-card class="transfer-panel">
+            <div class="transfer-title">Devices available</div>
+            <mat-selection-list [(ngModel)]="devicePicked" name="devAvail">
+                <mat-list-option *ngFor="let item of deviceAvailable" [value]="item">{{item.title}}</mat-list-option>
+            </mat-selection-list>
+        </mat-card>
+        <div class="transfer-btns">
+            <button mat-icon-button (click)="assignDevices()"><mat-icon>chevron_right</mat-icon></button>
+            <button mat-icon-button (click)="unassignDevices()"><mat-icon>chevron_left</mat-icon></button>
+        </div>
+        <mat-card class="transfer-panel">
+            <div class="transfer-title">Devices assigned</div>
+            <mat-selection-list [(ngModel)]="devicePicked" name="devAssigned">
+                <mat-list-option *ngFor="let item of deviceAssigned" [value]="item">{{item.title}}</mat-list-option>
+            </mat-selection-list>
+        </mat-card>
+    </div>
+</div>

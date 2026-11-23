@@ -1,0 +1,58 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<div class="dashboard-tiles">
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">videocam</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">{{dashboardData.monitoredDevices}}</div>
+            <div class="stat-label">Monitored Devices</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">lan</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">{{dashboardData.monitoredNetworks}}</div>
+            <div class="stat-label">Monitored Networks</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">sim_card</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">{{dashboardData.aiEntitlements}}</div>
+            <div class="stat-label">AI Entitlements</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">place</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">{{dashboardData.monitoredLocation}}</div>
+            <div class="stat-label">Monitored Location</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">person</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">{{dashboardData.activeUsers}}</div>
+            <div class="stat-label">Registered Users</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="stat-tile">
+        <mat-icon class="stat-icon">assignment</mat-icon>
+        <div class="stat-body">
+            <div class="stat-value">Logs</div>
+        </div>
+    </mat-card>
+</div>
+
+<mat-card class="map-card">
+    <div id="default-map" class="dashboard-map"></div>
+</mat-card>

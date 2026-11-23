@@ -1,0 +1,43 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<div class="login-page">
+    <mat-card class="login-card">
+        <mat-card-header>
+            <mat-card-title>Login</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <form class="login-form" (ngSubmit)="login()">
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>User Name</mat-label>
+                    <input matInput type="text" placeholder="User Name" [(ngModel)]="userName" name="userName">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" placeholder="Password" [(ngModel)]="password" name="password">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill" class="full-width">
+                    <mat-label>User Role</mat-label>
+                    <mat-select [(ngModel)]="selectedRole" name="role">
+                        <mat-option *ngFor="let element of rolesList" [value]="element.name">{{element.name}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit" class="full-width">Login</button>
+            </form>
+
+            <div class="login-footer">
+                *Access is only allowed for authorized users. If you are not an authorized user, please exit
+                immediately.
+                In accordance with requirements of data protection laws, we hereby inform you that personally
+                identifiable
+                information will be handled in log files for legal, security and costs reasons.
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

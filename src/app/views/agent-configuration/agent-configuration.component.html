@@ -1,0 +1,56 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <div class="table-top">
+        <button mat-raised-button color="primary" (click)="addNewConfiguration()">Add New Configuration</button>
+        <mat-form-field appearance="outline" class="table-search">
+            <mat-label>Search</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Search for...">
+            <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+    </div>
+
+    <table mat-table [dataSource]="dataSource" matSort class="full-width">
+        <ng-container matColumnDef="macAddress">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>MAC Address</th>
+            <td mat-cell *matCellDef="let row">{{row.macAddress}}</td>
+        </ng-container>
+        <ng-container matColumnDef="agentId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Agent Id</th>
+            <td mat-cell *matCellDef="let row">{{row.agentId}}</td>
+        </ng-container>
+        <ng-container matColumnDef="agentSchedule">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Agent Schedule</th>
+            <td mat-cell *matCellDef="let row">{{row.agentSchedule}}</td>
+        </ng-container>
+        <ng-container matColumnDef="configurationCheckSchedule">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Configuration Check Schedule</th>
+            <td mat-cell *matCellDef="let row">{{row.configurationCheckSchedule}}</td>
+        </ng-container>
+        <ng-container matColumnDef="sslVerification">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>SSL Verification</th>
+            <td mat-cell *matCellDef="let row">{{row.sslVerification}}</td>
+        </ng-container>
+        <ng-container matColumnDef="forceProcess">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Force Process</th>
+            <td mat-cell *matCellDef="let row">{{row.forceProcess}}</td>
+        </ng-container>
+        <ng-container matColumnDef="hasScheduleUpdated">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Schedule Updated</th>
+            <td mat-cell *matCellDef="let row">{{row.hasScheduleUpdated}}</td>
+        </ng-container>
+        <ng-container matColumnDef="blacklistedIps">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Blacklisted IPs</th>
+            <td mat-cell *matCellDef="let row">{{row.blacklistedIps}}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[5, 10, 15]" showFirstLastButtons></mat-paginator>
+</mat-card>

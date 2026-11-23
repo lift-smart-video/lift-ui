@@ -1,0 +1,56 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Party Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Email Id</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Email Id"
+                    [(ngModel)]="partyDetails.contactDetails.details" name="email">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Status</mat-label>
+                <mat-select [(ngModel)]="status" name="status">
+                    <mat-option value="active">Active</mat-option>
+                    <mat-option value="inactive">Inactive</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Password</mat-label>
+                <input matInput type="password" placeholder="Enter Password"
+                    [(ngModel)]="partyDetails.authorities.hash" name="password" (keyup)="confirmPasswordChange()">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Confirm Password</mat-label>
+                <input matInput type="password" placeholder="Confirm Password"
+                    [(ngModel)]="confirmPassword" name="confirmPassword" (keyup)="confirmPasswordChange()">
+                <mat-error *ngIf="passwordMismatch">Password and Confirm Password doesn't match.</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Role Name</mat-label>
+                <input matInput type="text" placeholder="Enter Role Name" [(ngModel)]="partyDetails.roleName" name="roleName">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Privileges</mat-label>
+                <mat-select [(ngModel)]="selectedPrivileges" name="privileges" multiple>
+                    <mat-option *ngFor="let priv of privilegesOptions" [value]="priv">{{priv}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="savePartyDetails()">Save</button>
+    </mat-card-actions>
+</mat-card>

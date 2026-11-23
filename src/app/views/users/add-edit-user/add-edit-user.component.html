@@ -1,0 +1,124 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-stepper linear #stepper>
+        <!-- Step 1: Contact Details -->
+        <mat-step [completed]="!disableSaveAndProceedButton()">
+            <ng-template matStepLabel>Contact Details</ng-template>
+            <div class="form-grid">
+                <mat-form-field appearance="fill">
+                    <mat-label>Email Id</mat-label>
+                    <input matInput type="text" placeholder="Enter Email Id"
+                        [(ngModel)]="userDetails.contactDetails.details" name="email">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Status</mat-label>
+                    <mat-select [(ngModel)]="status" name="status">
+                        <mat-option value="active">Active</mat-option>
+                        <mat-option value="inactive">Inactive</mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" placeholder="Enter Password"
+                        [(ngModel)]="userDetails.authorities.hash" name="password" (keyup)="confirmPasswordChange()">
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Confirm Password</mat-label>
+                    <input matInput type="password" placeholder="Confirm Password"
+                        [(ngModel)]="confirmPassword" name="confirmPassword" (keyup)="confirmPasswordChange()">
+                    <mat-error *ngIf="passwordMismatch">Password and Confirm Password doesn't match.</mat-error>
+                </mat-form-field>
+            </div>
+            <div class="step-actions">
+                <button mat-button (click)="cancelUserCreation()">Cancel</button>
+                <button mat-raised-button color="primary" matStepperNext
+                    [disabled]="disableSaveAndProceedButton()" (click)="saveUserDetails()">Save &amp; Proceed</button>
+            </div>
+        </mat-step>
+
+        <!-- Step 2: Role Details -->
+        <mat-step>
+            <ng-template matStepLabel>Role Details</ng-template>
+            <app-add-role-details #addRoleDetails></app-add-role-details>
+            <div class="step-actions">
+                <button mat-raised-button color="primary" (click)="saveRoleDetails()">Save</button>
+            </div>
+
+            <ng-container *ngFor="let element of userDetails.roleDetails; let i = index">
+                <mat-divider></mat-divider>
+                <div class="form-grid">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Role</mat-label>
+                        <input matInput [value]="element.role" readonly>
+                    </mat-form-field>
+                    <mat-form-field appearance="fill">
+                        <mat-label>Name</mat-label>
+                        <input matInput [value]="element.name" readonly>
+                    </mat-form-field>
+                    <div class="readonly-block">
+                        <label>Privileges</label>
+                        <p class="wrap">{{element.privileges}}</p>
+                    </div>
+                </div>
+                <div class="step-actions">
+                    <button mat-button color="warn" (click)="deleteRoleByIndex(i)">
+                        <mat-icon>delete</mat-icon> Delete Role
+                    </button>
+                </div>
+            </ng-container>
+
+            <div class="step-actions">
+                <button mat-button matStepperPrevious>Previous</button>
+                <button mat-raised-button color="primary" matStepperNext>Next</button>
+            </div>
+        </mat-step>
+
+        <!-- Step 3: Network and Device Details -->
+        <mat-step>
+            <ng-template matStepLabel>Network and Device Details</ng-template>
+            <app-add-network-device-details #addNetworkDeviceDetails
+                [userDetailsData]="userDetails"></app-add-network-device-details>
+            <div class="step-actions">
+                <button mat-raised-button color="primary" (click)="saveNetworkAndDeviceDetails()">Save</button>
+            </div>
+
+            <ng-container *ngFor="let element of userDetails.roleDetails; let i = index">
+                <div *ngIf="element.networks.length > 0">
+                    <mat-divider></mat-divider>
+                    <div class="form-grid">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Role Name</mat-label>
+                            <input matInput [value]="element.name" readonly>
+                        </mat-form-field>
+                        <div class="readonly-block">
+                            <label>Networks</label>
+                            <p class="wrap">{{element.networks}}</p>
+                        </div>
+                        <div class="readonly-block">
+                            <label>Devices</label>
+                            <p class="wrap">{{element.devices}}</p>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button mat-button color="warn" (click)="deleteNetworkDeviceMapping(element)">
+                            <mat-icon>delete</mat-icon> Delete Mapping
+                        </button>
+                    </div>
+                </div>
+            </ng-container>
+
+            <div class="step-actions">
+                <button mat-button matStepperPrevious>Previous</button>
+                <button mat-raised-button color="primary" (click)="submitRequest()">Finish</button>
+            </div>
+        </mat-step>
+    </mat-stepper>
+</mat-card>

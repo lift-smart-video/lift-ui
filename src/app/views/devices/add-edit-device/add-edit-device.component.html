@@ -1,0 +1,92 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Device Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Name</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Device Name" [(ngModel)]="device.name" name="name">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Manufacturer</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Device Manufacturer" [(ngModel)]="device.manufacturer" name="manufacturer">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Model</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Device Model" [(ngModel)]="device.model" name="model">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Serial Number</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Device Serial number" [(ngModel)]="device.serial_number" name="serial_number">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Hardware Id</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Device Hardware Id" [(ngModel)]="device.hardware_id" name="hardware_id">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Features</mat-label>
+                <mat-select [(ngModel)]="selectedFeatures" name="features" multiple>
+                    <mat-option *ngFor="let feature of featureOptions" [value]="feature">{{feature}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>Network</mat-label>
+                <mat-select [(ngModel)]="selectedNetwork" name="network">
+                    <mat-option *ngFor="let network of availableNetworks" [value]="network.network_id">{{network.network_id}}</mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="checkbox-row">
+            <mat-checkbox [(ngModel)]="device.active" name="active">Active</mat-checkbox>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Purpose</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Purpose" [(ngModel)]="purpose" name="purpose">
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+                <mat-label>MAC Address</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter MAC Address" [(ngModel)]="mac_identifier" name="mac_identifier">
+            </mat-form-field>
+            <div class="add-identifier">
+                <button mat-mini-fab color="primary" aria-label="Add" (click)="addIdentifiers()">
+                    <mat-icon>add</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <ng-container *ngFor="let element of device.identifiers; let i = index">
+            <div class="form-grid">
+                <mat-form-field appearance="fill">
+                    <mat-label>If Id</mat-label>
+                    <input matInput [value]="element.if_id" readonly>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                    <mat-label>Purpose</mat-label>
+                    <input matInput [value]="element.purpose" readonly>
+                </mat-form-field>
+                <mat-form-field appearance="fill">
+                    <mat-label>MAC Address</mat-label>
+                    <input matInput [value]="element.mac_identifier" readonly>
+                    <button matSuffix mat-icon-button (click)="deleteIdentifierByIndex(i)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+        </ng-container>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="addDevice()">Save</button>
+    </mat-card-actions>
+</mat-card>

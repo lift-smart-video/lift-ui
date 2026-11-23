@@ -1,0 +1,81 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Security Group Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Security Group Name</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Security Group Name"
+                    [(ngModel)]="securityGroup.groupName" name="groupName">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>User Name</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter User Name"
+                    [(ngModel)]="securityGroup.userName" name="userName">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>User Password</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter User's Password"
+                    [(ngModel)]="securityGroup.userPassword" name="userPassword">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Admin Name</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Admin Name"
+                    [(ngModel)]="securityGroup.adminName" name="adminName">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Admin Password</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Admin's Password"
+                    [(ngModel)]="securityGroup.adminPassword" name="adminPassword">
+            </mat-form-field>
+        </div>
+
+        <table mat-table [dataSource]="dataSource" class="full-width mt-table">
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    <mat-checkbox (change)="toggleAll()" [checked]="isAllSelected()"></mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <mat-checkbox (click)="$event.stopPropagation()" (change)="selection.toggle(row)"
+                        [checked]="selection.isSelected(row)"></mat-checkbox>
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="uid">
+                <th mat-header-cell *matHeaderCellDef>Device Id</th>
+                <td mat-cell *matCellDef="let row">{{row.uid}}</td>
+            </ng-container>
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row">{{row.name}}</td>
+            </ng-container>
+            <ng-container matColumnDef="model">
+                <th mat-header-cell *matHeaderCellDef>Model</th>
+                <td mat-cell *matCellDef="let row">{{row.model}}</td>
+            </ng-container>
+            <ng-container matColumnDef="serial_number">
+                <th mat-header-cell *matHeaderCellDef>Serial Number</th>
+                <td mat-cell *matCellDef="let row">{{row.serial_number}}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <button mat-button (click)="goToManageCredentials()">
+            <mat-icon>arrow_back</mat-icon> Back
+        </button>
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="saveSecurityGroupDetails()">Save</button>
+    </mat-card-actions>
+</mat-card>

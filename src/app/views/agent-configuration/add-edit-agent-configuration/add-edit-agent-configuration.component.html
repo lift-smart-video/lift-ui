@@ -1,0 +1,58 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Agent Configuration</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>MAC Address</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter MAC Address"
+                    [(ngModel)]="agentConfiguration.macAddress" name="macAddress">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Agent Id</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Agent Id"
+                    [(ngModel)]="agentConfiguration.agentId" name="agentId">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Blacklisted IPs</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Blacklisted IPs"
+                    [(ngModel)]="agentConfiguration.blacklistedIps" name="blacklistedIps">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Agent Schedule</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Agent Schedule"
+                    [(ngModel)]="agentConfiguration.agentSchedule" name="agentSchedule">
+                <mat-hint>Enter CRON expression here.</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Configuration Check Schedule</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Configuration Check Schedule"
+                    [(ngModel)]="agentConfiguration.configurationCheckSchedule" name="configurationCheckSchedule">
+                <mat-hint>Enter CRON expression here.</mat-hint>
+            </mat-form-field>
+        </div>
+
+        <div class="checkbox-row">
+            <mat-checkbox [(ngModel)]="agentConfiguration.sslVerification" name="sslVerification">SSL Verification</mat-checkbox>
+            <mat-checkbox [(ngModel)]="agentConfiguration.forceProcess" name="forceProcess">Force Process</mat-checkbox>
+            <mat-checkbox [(ngModel)]="agentConfiguration.hasScheduleUpdated" name="hasScheduleUpdated">Scheduled Update</mat-checkbox>
+        </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <button mat-button (click)="goToAgentConfiguration()">
+            <mat-icon>arrow_back</mat-icon> Back
+        </button>
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="saveAgentConfiguration()">Save</button>
+    </mat-card-actions>
+</mat-card>

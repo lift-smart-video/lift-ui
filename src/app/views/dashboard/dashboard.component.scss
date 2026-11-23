@@ -1,0 +1,43 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Ericsson AB
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+.dashboard-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #1174e6;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-label {
+    opacity: 0.7;
+}
+
+.map-card {
+    padding: 8px;
+}
+
+.dashboard-map {
+    height: 500px;
+    width: 100%;
+}

@@ -1,0 +1,41 @@
+<!--
+SPDX-FileCopyrightText: 2026 Ericsson AB
+
+SPDX-License-Identifier: MIT
+-->
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Network Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+        <div class="form-grid">
+            <mat-form-field appearance="fill">
+                <mat-label>Network Id</mat-label>
+                <input matInput type="text" autocomplete="off" placeholder="Enter Network Id"
+                    [(ngModel)]="networkDetails.network_id" name="network_id">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Visible</mat-label>
+                <mat-select [(ngModel)]="networkDetails.visible" name="visible">
+                    <mat-option [value]="true">True</mat-option>
+                    <mat-option [value]="false">False</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Plmn Id</mat-label>
+                <input matInput type="text" placeholder="Enter Plmn Id" [(ngModel)]="networkDetails.plmn_id" name="plmn_id">
+            </mat-form-field>
+
+            <mat-form-field appearance="fill">
+                <mat-label>Snssai Id</mat-label>
+                <input matInput type="text" placeholder="Enter Snssai Id" [(ngModel)]="networkDetails.snssai_id" name="snssai_id">
+            </mat-form-field>
+        </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+        <button mat-raised-button color="primary" [disabled]="disableSaveButton()" (click)="saveNetworkDetails()">Save</button>
+    </mat-card-actions>
+</mat-card>
